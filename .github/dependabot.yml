@@ -3,18 +3,54 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Oslo"
+    open-pull-requests-limit: 5
+    groups:
+      all:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "10:05"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
       timezone: "Europe/Oslo"
+    open-pull-requests-limit: 5
+    groups:
+      all:
+        patterns:
+          - "*"
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "10:05"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
       timezone: "Europe/Oslo"
+    open-pull-requests-limit: 5
+    groups:
+      all:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "cgr-nav/pull-through/nav.no/jre"
+        update-types: ["version-update:semver-major"] # Behold Java 21; avvis Java 27.
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Oslo"
+    open-pull-requests-limit: 5
+    groups:
+      all:
+        patterns:
+          - "*"
