@@ -117,11 +117,13 @@ const TextEditor = ({ text, isNew }: Props) => {
                   allowNewValues
                   options={field.state.value}
                   onToggleSelected={(option, isSelected) => {
-                    isSelected
-                      ? field.handleChange((prev) => [...prev, option])
-                      : field.handleChange((prev) =>
-                          prev.filter((o) => o !== option),
-                        );
+                    if (isSelected) {
+                      field.handleChange((prev) => [...prev, option]);
+                    } else {
+                      field.handleChange((prev) =>
+                        prev.filter((o) => o !== option),
+                      );
+                    }
                   }}
                   selectedOptions={field.state.value}
                 />
@@ -166,9 +168,7 @@ const TextEditor = ({ text, isNew }: Props) => {
                             variant="danger"
                             icon={<TrashIcon />}
                             onClick={() =>
-                              form.removeFieldValue("innhold", i, {
-                                touch: true,
-                              })
+                              form.removeFieldValue("innhold", i)
                             }
                           >
                             Slett
