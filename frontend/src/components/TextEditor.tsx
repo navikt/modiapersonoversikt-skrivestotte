@@ -82,9 +82,9 @@ const TextEditor = ({ text, isNew }: Props) => {
           form.handleSubmit();
         }}
       >
-        <VStack gap="4">
+        <VStack gap="space-16">
           {!isNew && (
-            <HStack gap="4">
+            <HStack gap="space-16">
               <TextField label="Tekst-id" value={text.id} readOnly />
               <TextField label="Vekttall" value={text.vekttall} readOnly />
             </HStack>
@@ -149,7 +149,7 @@ const TextEditor = ({ text, isNew }: Props) => {
                     }}
                   >
                     {(subfield) => (
-                      <HStack gap="2">
+                      <HStack gap="space-8">
                         <Box className="grow">
                           <Textarea
                             resize="vertical"
@@ -178,7 +178,7 @@ const TextEditor = ({ text, isNew }: Props) => {
                     )}
                   </form.Field>
                 ))}
-                <HGrid gap="4" columns={4}>
+                <HGrid gap="space-16" columns={4}>
                   {LocaleValues.filter(
                     (v) => !field.state.value.map((l) => l.locale).includes(v),
                   ).map((locale) => (
@@ -202,7 +202,7 @@ const TextEditor = ({ text, isNew }: Props) => {
               state.isTouched,
             ]}
             children={([canSubmit, isSubmitting, isTouched]) => (
-              <HStack gap="16">
+              <HStack gap="space-64">
                 <Button
                   className="grow"
                   type="submit"

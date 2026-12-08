@@ -39,4 +39,16 @@ export default [
       ],
     },
   },
+  {
+    files: ["src/routes/**/*.tsx"],
+    rules: {
+      "react-refresh/only-export-components": [
+        "warn",
+        {
+          allowConstantExport: true,
+          extraHOCs: ["createFileRoute", "createRootRoute"],
+        },
+      ],
+    },
+  },
 ];
