@@ -82,7 +82,7 @@ function Texts() {
         </Box>
       </HStack>
 
-      <HStack style={{ marginTop: "1em" }} gap="4">
+      <HStack style={{ marginTop: "1em" }} gap="space-16">
         <Box
           style={{ height: "80vh", overflow: "scroll", width: "16em" }}
           borderWidth="1"
@@ -94,13 +94,13 @@ function Texts() {
                 <Box
                   className="hover-selected"
                   onClick={() => onSelect(text.id)}
-                  padding="2"
+                  padding="space-8"
                   borderWidth={isSelected ? "2" : "1"}
-                  borderColor={isSelected ? "border-selected" : undefined}
-                  background={isSelected ? "surface-selected" : undefined}
+                  borderColor={isSelected ? "accent" : undefined}
+                  background={isSelected ? "accent-moderate" : undefined}
                 >
                   <Heading size="xsmall">{text.overskrift}</Heading>
-                  <HStack gap="2">
+                  <HStack gap="space-8">
                     {text.tags.map((t) => (
                       <Tag size="small" variant="info">
                         {t}
