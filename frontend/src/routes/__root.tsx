@@ -15,8 +15,8 @@ export const Route = createRootRoute({
           <InternalHeader.Title>
             Modiapersonoversikt - Skrivestøtte admin
           </InternalHeader.Title>
-          <Box padding="4">
-            <HStack gap="4">
+          <Box padding="space-16">
+            <HStack gap="space-16">
               <Link as={RouterLink} to="/tekster">
                 Hjem
               </Link>
@@ -24,7 +24,7 @@ export const Route = createRootRoute({
             </HStack>
           </Box>
         </InternalHeader>
-        <Box as="main" padding="8">
+        <Box as="main" padding="space-32">
           <Page.Block>
             <Outlet />
           </Page.Block>
